@@ -4,7 +4,7 @@ NextLvl scours over 40 years of video game releases to find the next game for yo
 ## Deployment
 1. Set up an EC2 server running Amazon Linux.
 2. Create an empty S3 bucket.
-3. On the server, install Git.
+3. On the EC2 server, install Git.
 ```bash
 sudo dnf install git
 ```
@@ -38,6 +38,8 @@ IGDB_CLIENT_SECRET='<igdb-client-secret>' # IGDB client secret
 ALLOWED_HOSTS=localhost,127.0.0.1 # Allowed hosts
 SECRET_KEY='<secret-key>' # Django secret key
 AWS_BUCKET='<s3-bucket>' # AWS S3 bucket name
+AWS_ACCESS_KEY='<aws-access-key>' # AWS access key
+AWS_SECRET_ACCESS_KEY='<aws-secret-access-key>' # AWS secret access key
 ```
 10. Apply the first-time data migrations.
 ```bash
