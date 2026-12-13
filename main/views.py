@@ -23,7 +23,7 @@ def s3_client():
 
     client = None
 
-    if env('AWS_ACCESS_KEY') and env('AWS_SECRET_ACCESS_KEY'):
+    if env.get_value('AWS_ACCESS_KEY', default=None) and env.get_value('AWS_SECRET_ACCESS_KEY', default=None):
     
         # Local deployment, init with key fields
         client = boto3.client(
