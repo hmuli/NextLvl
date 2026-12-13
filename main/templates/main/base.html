@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <meta charset='UTF-8' />
+        <title>NextLvl - {% block title %}{% endblock %}</title>
+        <link href='{% static "style.css" %}' rel='stylesheet' />
+        <link rel="icon" type="image/png" href='{% static "images/icon.png" %}'>
+    </head>
+
+    <body>
+        <!-- Specific page content -->
+        <main>
+            {% block content %}
+            <!-- Placeholder content -->
+            {% endblock %}
+        </main>
+    </body>
+</html>

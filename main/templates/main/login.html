@@ -1,0 +1,30 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+{% block content %}
+
+<img src='{% static "images/logo-main.png" %}' id='logo-main' alt='Logo'>
+<p>Welcome to <b>NextLvl</b>! Please sign up or log in to get started.</p>
+<form method='POST'>
+    {% csrf_token %}
+
+    <!-- Username field -->
+    <label for='username'>Username</label><br>
+    <input type='text' name='username' required>
+    <br><br>
+
+    <!-- Password field -->
+    <label for='password'>Password</label><br>
+    <input type='password' name='password' required>
+    <br><br>
+
+    <!-- Sign up/log in -->
+    <button type='submit' name='login'>Sign Up / Log In</button>
+
+    <!-- Set up context message-->
+    {% if message %}
+        <p class='error_message'>{{ message }}</p>
+    {% endif %}
+</form>
+
+{% endblock %}

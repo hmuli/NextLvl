@@ -1,0 +1,51 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Finder{% endblock %}
+{% block content %}
+
+<img src='{% static "images/logo-main.png" %}' id='logo-main' alt='Logo'>
+<img src='{% static "images/logo-finder.png" %}' id='logo-finder' alt='Logo'>
+<h2>Greetings!</h2>
+<p><b>NextLvl</b> scours over 40 years of video game releases to find the next game for you to play.</p>
+<p>Click <b>Next</b> to get started!</p>
+<form method='POST'>
+    {% csrf_token %}
+    <button type='submit' name='next' id='next-button'>Next!</button>
+</form>
+
+{% if game_name %}
+    <!-- Add game name -->
+    <br><hr>
+    <h2>{{ game_name }}</h2>
+
+    <!-- Render game cover -->
+    <img src='{{ game_cover }}' alt='{{ game_name }}' id='cover'>
+
+    <!-- Render game screenshots -->
+    {% for game_screenshot in game_screenshots %}
+        <img src='{{ game_screenshot }}' alt='Screenshot' class='screenshot'>
+    {% endfor %}
+
+    <!-- Add game summary -->
+    <h3>Summary</h3>
+    <p>{{ game_summary }}</p>
+
+    <!-- Add game developer -->
+    <h3>Developer(s)</h3>
+    <p>{{ game_developers }}</p>
+
+    <!-- Add game publisher -->
+    <h3>Publisher(s)</h3>
+    <p>{{ game_publishers }}</p>
+
+    <!-- Add game release date -->
+    <h3>Release Date</h3>
+    <p>{{ game_release_date }}</p>
+
+    <!-- Add game genres -->
+    <h3>Genres</h3>
+    <p>{{ game_genres }}</p>
+
+{% endif %}
+
+{% endblock %}
