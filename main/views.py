@@ -93,7 +93,7 @@ def igdb_info(game_fields, context):
     if 'cover' in game_result:
 
         # Get cover and use large version rather than thumbnail
-        cover_result = igdb_request('covers', ['url'], [f'where id={game_result['cover']}'])
+        cover_result = igdb_request('covers', ['url'], [f'where id={game_result["cover"]}'])
         context['game_cover'] = cover_result['url'].replace('t_thumb', 't_cover_big')
 
     # Check if release date is available
@@ -130,7 +130,7 @@ def igdb_info(game_fields, context):
             involvement_result = igdb_request('involved_companies', ['company', 'developer', 'publisher'], [f'where id={involved_company}'])
             
             # Get company name
-            company_result = igdb_request('companies', ['name'], [f'where id={involvement_result['company']}'])
+            company_result = igdb_request('companies', ['name'], [f'where id={involvement_result["company"]}'])
 
             # Check if company is developer
             if involvement_result['developer']:
